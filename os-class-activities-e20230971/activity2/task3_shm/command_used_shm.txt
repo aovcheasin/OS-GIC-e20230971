@@ -1,0 +1,37 @@
+Class Activity 2 — Task 3: commands actually used
+Host: gic-aov-cheasin@i4gic-os
+Directory: ~/os-gic-e20230971/os-class-activities-e20230971/activity2/task3_shm
+
+# ---------- compile ----------
+gcc -Wall -Wextra -o shm-producer shm-producer.c -lrt
+gcc -Wall -Wextra -o shm-consumer shm-consumer.c -lrt
+# -> 0 warnings, 0 errors
+
+# ---------- Question 5: consumer BEFORE producer ----------
+./shm-consumer
+# -> shm_open: No such file or directory
+#    Hint: Did you run shm-producer first?
+# -> exit code 1
+
+# ---------- documented order ----------
+./shm-producer
+# -> Producer: wrote to shared memory 'OS-e20230971-cheasin'
+#    Producer: message = "Hello, this is shared memory IPC!"
+
+# the object exists as a real file in /dev/shm (tmpfs = RAM)
+ls -l /dev/shm/OS-e20230971-cheasin
+# -> -rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin 4096 Nov 21 19:46 ...
+
+./shm-consumer > result-shm-ipc.txt
+cat result-shm-ipc.txt
+# -> Consumer: reading from shared memory 'OS-e20230971-cheasin'
+#    Consumer: message = "Hello, this is shared memory IPC!"
+#    Consumer: shared memory unlinked.
+
+# after shm_unlink the name is gone from the namespace
+ls -l /dev/shm/OS-e20230971-cheasin
+# -> No such file or directory
+
+# ---------- extra checks ----------
+# Is -lrt still needed? (see README answer 1)
+gcc -Wall -Wextra -o /tmp/nolrt shm-producer.c    # -> links fine on glibc 2.43

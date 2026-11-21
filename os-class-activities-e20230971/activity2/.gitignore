@@ -1,0 +1,8 @@
+# compiled binaries
+task1/forkchild
+task1/forkchild_nowait
+task1/forkchild_fixed
+task3_shm/shm-producer
+task3_shm/shm-consumer
+task4_mq/sender
+task4_mq/receiver

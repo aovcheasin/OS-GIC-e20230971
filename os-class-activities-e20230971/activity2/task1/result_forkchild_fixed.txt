@@ -1,0 +1,31 @@
+Parent process (PID: 2991094) — creating child...
+Child process (PID: 2991095, Parent PID: 2991094)
+Child: sleeping 30s — observe the process tree now!
+Child: now executing 'ls -la'...
+total 168
+drwxr-xr-x 2 gic-aov-cheasin gic-aov-cheasin  4096 Nov 21 19:50 .
+drwxrwxr-x 7 gic-aov-cheasin gic-aov-cheasin  4096 Nov 21 19:40 ..
+-rwxrwxr-x 1 gic-aov-cheasin gic-aov-cheasin 16392 Nov 21 19:46 forkchild
+-rw-r--r-- 1 gic-aov-cheasin gic-aov-cheasin  2096 Nov 21 19:40 forkchild.c
+-rwxrwxr-x 1 gic-aov-cheasin gic-aov-cheasin 16440 Nov 21 19:49 forkchild_fflush2
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin  2180 Nov 21 19:49 forkchild_fflush2.c
+-rwxrwxr-x 1 gic-aov-cheasin gic-aov-cheasin 16440 Nov 21 19:50 forkchild_fflush3
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin  2250 Nov 21 19:50 forkchild_fflush3.c
+-rwxrwxr-x 1 gic-aov-cheasin gic-aov-cheasin 16440 Nov 21 19:48 forkchild_flush
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin  2179 Nov 21 19:48 forkchild_flush.c
+-rwxrwxr-x 1 gic-aov-cheasin gic-aov-cheasin 16216 Nov 21 19:46 forkchild_nowait
+-rw-r--r-- 1 gic-aov-cheasin gic-aov-cheasin  1112 Nov 21 19:41 forkchild_nowait.c
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin  1347 Nov 21 19:45 long_run.log
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin   265 Nov 21 19:47 nowait_out.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin    24 Nov 21 19:46 nowait_time.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin   532 Nov 21 19:40 result_forkchild.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin  1707 Nov 21 19:49 result_forkchild_fflush.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin  1777 Nov 21 19:50 result_forkchild_fflush2.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin   189 Nov 21 19:51 result_forkchild_fflush3.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin  1095 Nov 21 19:45 result_forkchild_tty.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin   318 Nov 21 19:41 tree_pscols.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin   354 Nov 21 19:41 tree_psforest.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin    60 Nov 21 19:41 tree_pstree.txt
+Parent: waiting for child (PID: 2991095) to finish...
+Parent: child exited with status 0
+Parent: done.

@@ -1,0 +1,45 @@
+Class Activity 2 — Task 4: commands actually used
+Host: gic-aov-cheasin@i4gic-os
+Directory: ~/os-gic-e20230971/os-class-activities-e20230971/activity2/task4_mq
+
+# ---------- compile ----------
+gcc -Wall -Wextra -o sender sender.c -lrt
+gcc -Wall -Wextra -o receiver receiver.c -lrt
+# -> 0 warnings, 0 errors
+
+# ---------- Question 4: receiver BEFORE sender ----------
+./receiver
+# -> mq_open: No such file or directory
+#    Hint: Did you run sender first?
+# -> exit code 1
+
+# ---------- documented order ----------
+./sender
+# -> Sender: message sent to queue '/queue-e20230971-cheasin'
+#    Sender: message = "Hello from sender! This is message queue IPC."
+
+# the queue exists as a file in /dev/mqueue; the "size" column is odd,
+# because the kernel synthesises it
+ls -l /dev/mqueue/queue-e20230971-cheasin
+# -> -rw-r--r-- 1 gic-aov-cheasin gic-aov-cheasin 80 Nov 21 19:46 ...
+
+# read the queue's live metadata
+cat /dev/mqueue/queue-e20230971-cheasin
+# -> QSIZE:46  NOTIFY:0  SIGNO:0  NOTIFY_PID:0
+#    QSIZE:46 = 45 characters + the '\0' the sender included in mq_send()
+
+./receiver > result-mq-ipc.txt
+cat result-mq-ipc.txt
+# -> Receiver: message received from queue '/queue-e20230971-cheasin'
+#    Receiver: message = "Hello from sender! This is message queue IPC."
+#    Receiver: queue unlinked.
+
+# after mq_unlink
+ls -l /dev/mqueue/queue-e20230971-cheasin
+# -> No such file or directory
+
+# ---------- extra checks ----------
+# queue name without the leading '/' -> EINVAL
+#   mq_open without leading /: Invalid argument
+# kernel limits on this host:
+#   msg_max=10   msgsize_max=8192   queues_max=256

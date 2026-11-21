@@ -1,0 +1,8 @@
+$ ps -o pid,ppid,pgid,stat,etime,cmd -p 2988501,2988503
+    PID    PPID    PGID STAT     ELAPSED CMD
+2988501 2988499 2988501 Ss         00:04 ./forkchild
+2988503 2988501 2988501 S          00:04 ./forkchild
+
+$ ps -eo pid,ppid,comm | awk '$2==2988501 || $1==2988501'
+2988501 2988499 forkchild
+2988503 2988501 forkchild

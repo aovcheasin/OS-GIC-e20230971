@@ -1,0 +1,52 @@
+Class Activity 2 — Task 1: commands actually used
+Host: gic-aov-cheasin@i4gic-os (Ubuntu 26.04.1 LTS, kernel 7.0.0-38-generic)
+Directory: ~/os-gic-e20230971/os-class-activities-e20230971/activity2/task1
+
+# ---------- compile ----------
+gcc -Wall -Wextra -o forkchild forkchild.c
+# -> 0 warnings, 0 errors
+
+# ---------- run exactly as the handout instructs (output redirected) ----------
+./forkchild > result_forkchild.txt 2>&1
+cat result_forkchild.txt
+# NOTE: the child's three printf() lines are MISSING from this file — see the
+# README (Task 1, Question 2). It is stdio buffering, not a fork() bug.
+
+# ---------- run under a real pty so the child's output survives ----------
+script -qec "./forkchild" /dev/null > result_forkchild_tty.txt 2>&1
+cat result_forkchild_tty.txt
+# -> all 18 lines present, including:
+#    Child process (PID: 2989132, Parent PID: 2989131)
+#    Child: sleeping 30s — observe the process tree now!
+#    Child: now executing 'ls -la'...
+
+# ---------- observe the process tree during the 30s sleep ----------
+# The program was started detached so the tree could be inspected from a
+# second SSH session while the child was still inside sleep(30):
+setsid ./forkchild > /tmp/fc_tty.txt 2>&1 &
+sleep 4
+PARENT=$(pgrep -o -f '\./forkchild$')
+CHILD=$(pgrep -P "$PARENT" -f forkchild)
+
+ps -ef --forest | grep -E 'forkchild|UID'          > tree_psforest.txt
+pstree -p "$PARENT"                                 > tree_pstree.txt
+ps -o pid,ppid,pgid,stat,etime,cmd -p "$PARENT,$CHILD" > tree_pscols.txt
+
+# results:
+#   ps -ef --forest:
+#     gic-aov+ 2988501       1  ... \_ ./forkchild
+#     gic-aov+ 2988503 2988501  ... |   \_ ./forkchild
+#   pstree -p 2988501:
+#     forkchild(2988501)---forkchild(2988503)
+#   ps -o pid,ppid,... :
+#     2988501 2988499 2988501 Ss 00:04 ./forkchild     <- parent
+#     2988503 2988501 2988501 S  00:04 ./forkchild     <- child, PPID == parent PID
+
+# ---------- the buffering experiment (Question 2) ----------
+./forkchild_nowait > nowait_out.txt 2>&1     # waitpid() removed
+/usr/bin/time -f "parent lifetime: %e s" ./forkchild_nowait
+# -> parent lifetime: 0.00 s, and 1s later the child's PPID had become 1
+
+gcc -Wall -Wextra -o forkchild_fixed forkchild_fixed.c
+./forkchild_fixed > result_forkchild_fixed.txt 2>&1
+# -> child's 3 lines retained AND 'creating child' printed exactly once

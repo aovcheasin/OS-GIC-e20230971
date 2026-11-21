@@ -1,0 +1,10 @@
+total 32
+drwxr-xr-x 2 gic-aov-cheasin gic-aov-cheasin  4096 Nov 21 19:40 .
+drwxrwxr-x 7 gic-aov-cheasin gic-aov-cheasin  4096 Nov 21 19:40 ..
+-rwxrwxr-x 1 gic-aov-cheasin gic-aov-cheasin 16392 Nov 21 19:40 forkchild
+-rw-r--r-- 1 gic-aov-cheasin gic-aov-cheasin  2096 Nov 21 19:40 forkchild.c
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin     0 Nov 21 19:40 result_forkchild.txt
+Parent process (PID: 2988419) — creating child...
+Parent: waiting for child (PID: 2988420) to finish...
+Parent: child exited with status 0
+Parent: done.

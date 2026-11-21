@@ -1,0 +1,18 @@
+Parent process (PID: 2989131) — creating child...
+Parent: waiting for child (PID: 2989132) to finish...
+Child process (PID: 2989132, Parent PID: 2989131)
+Child: sleeping 30s — observe the process tree now!
+Child: now executing 'ls -la'...
+total 56
+drwxr-xr-x 2 gic-aov-cheasin gic-aov-cheasin  4096 Nov 21 19:44 .
+drwxrwxr-x 7 gic-aov-cheasin gic-aov-cheasin  4096 Nov 21 19:40 ..
+-rwxrwxr-x 1 gic-aov-cheasin gic-aov-cheasin 16392 Nov 21 19:40 forkchild
+-rw-r--r-- 1 gic-aov-cheasin gic-aov-cheasin  2096 Nov 21 19:40 forkchild.c
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin    66 Nov 21 19:44 long_run.log
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin   532 Nov 21 19:40 result_forkchild.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin   248 Nov 21 19:45 result_forkchild_tty.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin   318 Nov 21 19:41 tree_pscols.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin   354 Nov 21 19:41 tree_psforest.txt
+-rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin    60 Nov 21 19:41 tree_pstree.txt
+Parent: child exited with status 0
+Parent: done.

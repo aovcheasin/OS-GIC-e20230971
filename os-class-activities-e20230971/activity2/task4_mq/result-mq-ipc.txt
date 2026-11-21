@@ -1,0 +1,3 @@
+Receiver: message received from queue '/queue-e20230971-cheasin'
+Receiver: message = "Hello from sender! This is message queue IPC."
+Receiver: queue unlinked.

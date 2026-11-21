@@ -1,0 +1,5 @@
+$ ps -ef --forest | grep -E 'forkchild|PID'
+UID          PID    PPID  C STIME TTY          TIME CMD
+gic-aov+ 2988501 2988499  0 19:40 ?        00:00:00              \_ ./forkchild
+gic-aov+ 2988503 2988501  0 19:40 ?        00:00:00              |   \_ ./forkchild
+gic-aov+ 2988515 2988499  0 19:41 ?        00:00:00              \_ grep -E forkchild|UID
