@@ -1,0 +1,36 @@
+Class Activity 1 — Task 3: commands actually used
+Host: gic-aov-cheasin@i4gic-os
+Directories: task1/ and task3_strace/
+
+# ---------- per-syscall traces ----------
+cd ../task1
+
+strace -e trace=openat,read,write,close ./file_creator_lib  2> ../task3_strace/strace_lib_task1.txt
+strace -e trace=openat,read,write,close ./file_creator_sys  2> ../task3_strace/strace_sys_task1.txt
+strace -e trace=openat,read,write,close ./file_reader_lib   2> ../task3_strace/strace_lib_reader.txt
+strace -e trace=openat,read,write,close ./file_reader_sys   2> ../task3_strace/strace_sys_reader.txt
+
+# ---------- summaries ----------
+strace -c ./file_creator_lib  2> ../task3_strace/strace_summary_lib.txt
+strace -c ./file_creator_sys  2> ../task3_strace/strace_summary_sys.txt
+
+# ---------- how the two traces differ ----------
+diff strace_lib_task1.txt strace_sys_task1.txt
+# 6c6
+# < openat(AT_FDCWD, "output.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3
+# ---
+# > openat(AT_FDCWD, "output.txt", O_WRONLY|O_CREAT|O_TRUNC, 0644) = 3
+#
+# Exactly ONE line of the trace changes: 0666 (fopen default) -> 0644 (our mode).
+# Every other syscall — the loader's openat/read/close of libc, our write(3,...),
+# close(3) and write(1,...) — is identical.
+
+diff strace_lib_reader.txt strace_sys_reader.txt
+# The buffer sizes differ: read(3, ..., 4096) for stdio vs read(3, ..., 256) for ours,
+# and printf() defers its write(1,...) until exit while ours writes straight away.
+
+# ---------- write() counts, buffering behaviour ----------
+strace -c -e trace=write ./dir_list_lib              # -> 8  (terminal: line-buffered)
+strace -c -e trace=write ./dir_list_lib > /tmp/o1.txt # -> 1  (file: fully buffered)
+strace -c -e trace=write ./dir_list_sys              # -> 8
+strace -c -e trace=write ./dir_list_sys > /tmp/o2.txt # -> 8

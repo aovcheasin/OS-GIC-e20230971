@@ -1,0 +1,13 @@
+# compiled binaries
+task1/file_creator_lib
+task1/file_creator_sys
+task1/file_reader_lib
+task1/file_reader_sys
+task1/hello_syscall
+task1/copyfilesyscall
+task2/dir_list_lib
+task2/dir_list_sys
+# runtime artefacts
+task1/output.txt
+task1/result.txt
+task1/copyresult.txt

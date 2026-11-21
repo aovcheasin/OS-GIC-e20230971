@@ -1,0 +1,68 @@
+Class Activity 1 — Task 1: commands actually used
+Host: gic-aov-cheasin@i4gic-os (Ubuntu 26.04.1 LTS, kernel 7.0.0-38-generic)
+Directory: ~/os-gic-e20230971/os-class-activities-e20230971/activity1/task1
+
+# ---------- warm-up examples ----------
+gcc -Wall -Wextra -o hello_syscall hello_syscall.c
+./hello_syscall
+# -> Hello, System Call!
+
+echo "This is the content of result.txt" > result.txt
+gcc -Wall -Wextra -o copyfilesyscall copyfilesyscall.c
+./copyfilesyscall
+# -> File copied successfully!
+cat copyresult.txt
+cmp result.txt copyresult.txt
+
+# ---------- Task 1 Part A: file creator ----------
+gcc -Wall -Wextra -o file_creator_lib file_creator_lib.c
+./file_creator_lib
+# -> File created successfully!
+cat output.txt
+# -> Hello from Operating Systems class!
+
+gcc -Wall -Wextra -o file_creator_sys file_creator_sys.c
+./file_creator_sys
+# -> File created successfully!
+cat output.txt
+# -> Hello from Operating Systems class!
+
+# prove both versions write the same bytes
+./file_creator_lib > /dev/null && cp output.txt /tmp/out_lib.txt
+./file_creator_sys > /dev/null && cp output.txt /tmp/out_sys.txt
+diff /tmp/out_lib.txt /tmp/out_sys.txt && echo IDENTICAL      # -> IDENTICAL
+wc -c /tmp/out_lib.txt /tmp/out_sys.txt                       # -> 36  /  36
+
+# the one thing that is NOT the same: the permission bits
+umask                                                          # -> 0002
+rm -f output.txt; ./file_creator_lib >/dev/null; ls -l output.txt
+# -> -rw-rw-r--  ... output.txt      (0666 & ~0002)
+rm -f output.txt; ./file_creator_sys >/dev/null; ls -l output.txt
+# -> -rw-r--r--  ... output.txt      (0644 & ~0002)
+
+# ---------- Task 1 Part B: file reader ----------
+gcc -Wall -Wextra -o file_reader_lib file_reader_lib.c
+./file_reader_lib
+# -> Hello from Operating Systems class!
+
+gcc -Wall -Wextra -o file_reader_sys file_reader_sys.c
+./file_reader_sys
+# -> Hello from Operating Systems class!
+
+diff <(./file_reader_lib) <(./file_reader_sys) && echo IDENTICAL   # -> IDENTICAL
+
+# what read() returns, call by call
+strace -e trace=read,write ./file_reader_sys 2>&1 | grep -E 'output|Hello'
+# -> openat(..., "output.txt", O_RDONLY) = 3
+#    read(3, "Hello from Operating Systems cla"..., 256) = 36
+#    write(1, "Hello from Operating Systems cla"..., 36) = 36
+#    read(3, "", 256)                                   = 0     <-- EOF ends the loop
+
+# ---------- compiler result ----------
+for f in hello_syscall copyfilesyscall file_creator_lib file_creator_sys \
+         file_reader_lib file_reader_sys; do
+    gcc -Wall -Wextra -o $f $f.c && echo "$f OK (0 warnings, 0 errors)"
+done
+
+# file_creator_win.c (optional bonus) is Windows-only: no <windows.h> on Linux,
+# so it is cross-compiled / run on Windows. See screenshots/task1_win.png.

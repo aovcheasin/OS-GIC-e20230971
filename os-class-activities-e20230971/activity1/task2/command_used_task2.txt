@@ -1,0 +1,37 @@
+Class Activity 1 — Task 2: commands actually used
+Host: gic-aov-cheasin@i4gic-os
+Directory: ~/os-gic-e20230971/os-class-activities-e20230971/activity1/task2
+
+gcc -Wall -Wextra -o dir_list_lib dir_list_lib.c
+gcc -Wall -Wextra -o dir_list_sys dir_list_sys.c
+# both compile with 0 warnings, 0 errors
+
+./dir_list_lib
+./dir_list_sys
+# -> identical 8-line listing:
+#    Filename                       Size (bytes)
+#    ------------------------------ ----------
+#    dir_list_sys.c                       2410
+#    dir_list_lib.c                       1076
+#    ..                                   4096
+#    .                                    4096
+#    dir_list_lib                        16232
+#    dir_list_sys                        16232
+
+# prove the outputs are byte-identical
+./dir_list_lib > /tmp/dlib.txt
+./dir_list_sys > /tmp/dsys.txt
+diff /tmp/dlib.txt /tmp/dsys.txt && echo IDENTICAL     # -> IDENTICAL
+wc -c /tmp/dlib.txt /tmp/dsys.txt                      # -> 338  /  338
+
+# where the two versions really differ: how many write() syscalls reach the kernel
+strace -c -e trace=write ./dir_list_lib                     # stdout = terminal
+# ->   8   write          (stdio flushes every line on a tty)
+
+strace -c -e trace=write ./dir_list_lib > /tmp/o1.txt       # stdout = file
+# ->   1   write          (stdio keeps it all in its 4096-byte buffer)
+
+strace -c -e trace=write ./dir_list_sys                     # stdout = terminal
+# ->   8   write
+strace -c -e trace=write ./dir_list_sys > /tmp/o2.txt       # stdout = file
+# ->   8   write          (write() is never buffered — 8 either way)
