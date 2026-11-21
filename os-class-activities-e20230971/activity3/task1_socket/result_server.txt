@@ -1,0 +1,7 @@
+Server: socket created (fd=3)
+Server: bound to port 9090
+Server: listening... waiting for a client to connect.
+Server: client connected! (new fd=4)
+Server: received from client: "Hello from client!"
+Server: sent response: "Hello from server!"
+Server: connection closed.

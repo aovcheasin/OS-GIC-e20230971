@@ -1,0 +1,109 @@
+Class Activity 3 — Task 4 Part A: observing threads on Linux
+Host: gic-aov-cheasin@i4gic-os (Ubuntu 26.04.1 LTS, kernel 7.0.0-38-generic, 8 CPUs)
+Program: threads_observe (main thread + 4 workers, each sleeping 60 s)
+NOTE: PIDs differ between runs; this file is assembled from ONE run (PID 2997197).
+
+=============== 1. ps -eLf | grep threads_observe ===============
+UID          PID    PPID     LWP  C NLWP STIME TTY          TIME CMD
+gic-aov+ 2993908 2993905 2993908  0    5 20:00 ?        00:00:00 ./threads_observe
+gic-aov+ 2993908 2993905 2993910  0    5 20:00 ?        00:00:00 ./threads_observe
+gic-aov+ 2993908 2993905 2993911  0    5 20:00 ?        00:00:00 ./threads_observe
+gic-aov+ 2993908 2993905 2993912  0    5 20:00 ?        00:00:00 ./threads_observe
+gic-aov+ 2993908 2993905 2993913  0    5 20:00 ?        00:00:00 ./threads_observe
+
+=============== 2. ps -L -o pid,lwp,nlwp,psr,stat,comm -p 2997197 ===============
+    PID     LWP NLWP PSR STAT COMMAND
+2997197 2997197    5   3 Ssl  threads_observe
+2997197 2997199    5   5 Ssl  threads_observe
+2997197 2997200    5   1 Ssl  threads_observe
+2997197 2997201    5   0 Ssl  threads_observe
+2997197 2997202    5   2 Ssl  threads_observe
+
+=============== 3. ps -T -p 2993908  (SPID = thread id) ===============
+    PID    SPID TTY          TIME CMD
+2993908 2993908 ?        00:00:00 threads_observe
+2993908 2993910 ?        00:00:00 threads_observe
+2993908 2993911 ?        00:00:00 threads_observe
+2993908 2993912 ?        00:00:00 threads_observe
+2993908 2993913 ?        00:00:00 threads_observe
+
+=============== 4. /proc/<PID>/task/ ===============
+$ ls /proc/2993908/task/
+2993908
+2993910
+2993911
+2993912
+2993913
+--- count: 5 ---
+--- grep Name|State|Threads /proc/2993908/status ---
+Name:	threads_observe
+State:	S (sleeping)
+Threads:	5
+
+=============== 5. kernel threads: kthreadd (PID 2) and its children ===============
+    PID    PPID PSR COMMAND
+      2       0   2 kthreadd
+    PID    PPID PSR COMMAND
+      3       2   0 pool_workqueue_release
+      4       2   0 kworker/R-rcu_gp
+      5       2   0 kworker/R-sync_wq
+      6       2   0 kworker/R-kvfree_rcu_reclaim
+      7       2   0 kworker/R-slub_flushwq
+      8       2   0 kworker/R-netns
+     10       2   0 kworker/0:0H-kblockd
+     13       2   0 kworker/R-mm_percpu_wq
+     14       2   0 ksoftirqd/0
+     15       2   3 rcu_preempt
+     16       2   0 rcu_exp_par_gp_kthread_worker/0
+     17       2   7 rcu_exp_gp_kthread_worker
+     18       2   0 migration/0
+     19       2   0 kprobe-optimizer
+
+=============== 6. htop -p 2997197  (PROCESSOR + NLWP columns; no H pressed) ===============
+
+    PID△USER       CPU NLWP S    TGID Command
+2997197 gic-aov-ch   3    5 S 2997197 ./threads_observe
+2997199 gic-aov-ch   5    5 S 2997197 ./threads_observe
+2997200 gic-aov-ch   1    5 S 2997197 ./threads_observe
+2997201 gic-aov-ch   0    5 S 2997197 ./threads_observe
+2997202 gic-aov-ch   2    5 S 2997197 ./threads_observe
+
+
+=============== 7. same, after pressing H (hide user threads) ===============
+
+    PID△USER       CPU NLWP S    TGID Command
+2997197 gic-aov-ch   3    5 S 2997197 ./threads_observe
+
+
+
+
+
+
+=============== 8. htop header: kernel threads are counted but NOT listed ===============
+  Mem[||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||1.89G/7.25G] Tasks: 110, 355 thr, 143 kthr; 1 running
+  -> htop reports ~143 kthr, yet 'kthreadd' never appears in the list for a
+     non-root user, even with hide_kernel_threads=0. Use ps --ppid 2 instead.
+
+=============== 9. java: 21 OS threads for 3 user threads ===============
+    PID     LWP NLWP PSR STAT COMMAND
+2993973 2993973   21   2 Ssl  java
+2993973 2993975   21   6 Ssl  java
+2993973 2993976   21   7 Ssl  GC Thread#0
+2993973 2993977   21   5 Ssl  G1 Main Marker
+2993973 2993978   21   3 Ssl  G1 Conc#0
+2993973 2993979   21   4 Ssl  G1 Refine#0
+2993973 2993980   21   0 Ssl  G1 Service
+2993973 2993984   21   2 Ssl  VM Periodic Tas
+2993973 2993985   21   7 Ssl  VM Thread
+2993973 2993986   21   5 Ssl  Reference Handl
+2993973 2993987   21   3 Ssl  Finalizer
+2993973 2993988   21   4 Ssl  Signal Dispatch
+2993973 2993989   21   2 Ssl  Service Thread
+2993973 2993990   21   0 Ssl  Monitor Deflati
+2993973 2993991   21   6 Ssl  C2 CompilerThre
+2993973 2993992   21   3 Ssl  C1 CompilerThre
+2993973 2993993   21   5 Ssl  Notification Th
+2993973 2993994   21   4 Ssl  Common-Cleaner
+2993973 2993995   21   0 Ssl  Thread-0
+2993973 2993996   21   2 Ssl  Thread-1
+2993973 2993997   21   5 Ssl  Thread-2

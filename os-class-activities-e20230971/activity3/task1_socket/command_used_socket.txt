@@ -1,0 +1,40 @@
+Class Activity 3 — Task 1: commands actually used
+Host: gic-aov-cheasin@i4gic-os (Ubuntu 26.04.1 LTS, kernel 7.0.0-38-generic)
+Directory: ~/os-gic-e20230971/os-class-activities-e20230971/activity3/task1_socket
+
+# ---------- compile ----------
+gcc -Wall -Wextra -o server server.c
+gcc -Wall -Wextra -o client client.c
+# -> 0 warnings, 0 errors
+
+# ---------- port note: the handout's 8080 is ALREADY IN USE on this host ----------
+ss -ltn | grep -E ':8080|:9090'
+# -> LISTEN 0 2048 127.0.0.1:8080 0.0.0.0:*        (somebody else's service)
+#
+# Proof that bind() fails on 8080 here (compiled with PORT 8080):
+# -> bind: Address already in use
+#    exit code 1
+# So PORT is 9090 in both server.c and client.c, as the handout's own
+# "port conflicts" tip suggests.
+
+# ---------- Q3: client started BEFORE the server ----------
+./client
+# -> Client: socket created
+#    Client: connecting to server on port 9090...
+#    connect: Connection refused
+#    exit code 1
+
+# ---------- normal order: server first ----------
+./server > result_server.txt 2>&1 &
+SERVER=$!
+sleep 1
+./client > result_client.txt 2>&1
+wait $SERVER
+cat result_server.txt          # fd=3 for the listening socket, fd=4 for the connection
+cat result_client.txt
+cat result_server.txt result_client.txt > result_socket.txt
+
+# ---------- after close ----------
+ss -tan | grep ':9090'
+# -> TIME-WAIT ... 127.0.0.1:9090 127.0.0.1:45318
+#    the server side stays in TIME_WAIT for 2*MSL after the connection closes

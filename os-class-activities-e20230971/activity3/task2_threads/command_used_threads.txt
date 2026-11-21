@@ -1,0 +1,72 @@
+Class Activity 3 — Task 2 & Task 4: commands actually used
+Host: gic-aov-cheasin@i4gic-os
+Directory: ~/os-gic-e20230971/os-class-activities-e20230971/activity3/task2_threads
+
+# ---------- compile (note the -pthread flag) ----------
+gcc -Wall -Wextra -o threads threads.c -pthread
+gcc -Wall -Wextra -o threads_mutex threads_mutex.c -pthread
+gcc -Wall -Wextra -o threads_observe threads_observe.c -pthread
+# -> 0 warnings, 0 errors
+
+# ---------- the race condition, five runs ----------
+for i in 1 2 3 4 5; do ./threads | grep -E "Expected|Actual|Lost" | tr '\n' ' '; echo; done
+# -> Expected 400000  Actual 128216  Lost 271784
+#    Expected 400000  Actual 168369  Lost 231631
+#    Expected 400000  Actual 135205  Lost 264795
+#    Expected 400000  Actual 136822  Lost 263178
+#    Expected 400000  Actual 139724  Lost 260276
+#    about two thirds of all updates are lost, and the number changes every run
+./threads > result_threads.txt 2>&1
+
+# ---------- the mutex version, five runs ----------
+for i in 1 2 3 4 5; do ./threads_mutex | grep Actual; done
+# -> 400000  (five times out of five)
+./threads_mutex > result_threads_mutex.txt 2>&1
+
+# ---------- Q1: why shared_counter++ is not atomic ----------
+objdump -d --no-show-raw-insn threads | awk '/<worker>:/,/ret/' | grep -A2 "shared_counter"
+# -> mov    0x2d9a(%rip),%eax     # LOAD  shared_counter into eax
+#    add    $0x1,%eax             # ADD   1
+#    mov    %eax,0x2d91(%rip)     # STORE back
+#    Three instructions: a thread can be preempted between any two of them.
+
+# ---------- Q1: ThreadSanitizer confirms the data race ----------
+gcc -fsanitize=thread -g -o threads_tsan threads.c -pthread
+./threads_tsan 2>&1 | grep -E "WARNING|SUMMARY" | head -4
+# -> WARNING: ThreadSanitizer: data race (pid=...)
+#    SUMMARY: ThreadSanitizer: data race .../threads.c:30 in worker
+
+# ---------- Q3: remove pthread_join() ----------
+# (forkchild-style edit: comment out the join loop, recompile)
+./threads_nojoin        # three runs
+# -> Actual 12482 / 13949 / 21320   (the main thread printed the counter and
+#    exited while the workers were still running, so the value was read early,
+#    and the work was cut short when the process terminated)
+
+# ---------- Task 4 Part A: observe the threads ----------
+./threads_observe &
+PID=$(pgrep -o -x threads_observe)
+ps -eLf | grep threads_observe
+ps -T -p $PID
+ps -L -o pid,lwp,nlwp,psr,stat,comm -p $PID
+ls /proc/$PID/task/
+grep -E '^(Name|State|Threads)' /proc/$PID/status
+
+# htop, captured in a real pty (htop 3.4.1, --readonly):
+#   htop -p $PID          -> 5 rows (main thread + 4 workers), NLWP 5
+#   htop -p $PID  then H  -> 1 row  (H HIDES user threads)
+htop --readonly -p $PID
+htop --readonly      # F5 = tree, K = show kernel threads
+
+# kernel threads
+ps -o pid,ppid,psr,comm -p 2
+ps --ppid 2 -o pid,ppid,psr,comm | head -15
+ps --ppid 2 --no-headers | wc -l      # -> 138 kernel threads
+ps -eo pid,ppid,nlwp,comm --forest | head -30
+pstree -p | head -20
+
+# java threads (link to Task 3)
+java ThreadDemo &
+JPID=$(pgrep -o -f "java ThreadDemo")
+ps -L -o pid,lwp,nlwp,psr,stat,comm -p $JPID   # -> 21 OS threads
+ls /proc/$JPID/task/ | wc -l                   # -> 21

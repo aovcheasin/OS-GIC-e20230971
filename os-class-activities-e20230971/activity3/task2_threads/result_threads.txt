@@ -1,0 +1,17 @@
+Main thread (TID: 2995560 = the PID): creating 4 threads...
+PID: 2995560 — use this to observe threads with ps or htop
+
+Thread 1 (TID: 2995561): starting work...
+Thread 2 (TID: 2995562): starting work...
+Thread 3 (TID: 2995563): starting work...
+Thread 4 (TID: 2995564): starting work...
+Thread 2 (TID: 2995562): done.
+Thread 3 (TID: 2995563): done.
+Thread 4 (TID: 2995564): done.
+Thread 1 (TID: 2995561): done.
+
+All threads completed.
+Expected counter value: 400000
+Actual counter value:   145522
+Race condition detected! Counter is incorrect.
+Lost updates: 254478

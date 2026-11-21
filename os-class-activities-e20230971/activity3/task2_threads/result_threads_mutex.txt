@@ -1,0 +1,16 @@
+Main thread (TID: 2995565 = the PID): creating 4 threads (with mutex)...
+PID: 2995565
+
+Thread 1 (TID: 2995566): starting work...
+Thread 2 (TID: 2995567): starting work...
+Thread 3 (TID: 2995568): starting work...
+Thread 4 (TID: 2995569): starting work...
+Thread 3 (TID: 2995568): done.
+Thread 2 (TID: 2995567): done.
+Thread 1 (TID: 2995566): done.
+Thread 4 (TID: 2995569): done.
+
+All threads completed.
+Expected counter value: 400000
+Actual counter value:   400000
+Counter is correct! Mutex prevented the race condition.

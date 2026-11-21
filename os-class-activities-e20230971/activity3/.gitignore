@@ -1,0 +1,8 @@
+# compiled binaries
+task1_socket/server
+task1_socket/client
+task2_threads/threads
+task2_threads/threads_mutex
+task2_threads/threads_observe
+# java build output
+task3_java/*.class

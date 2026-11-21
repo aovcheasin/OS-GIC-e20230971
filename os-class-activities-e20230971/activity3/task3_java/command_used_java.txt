@@ -1,0 +1,42 @@
+Class Activity 3 — Task 3: commands actually used
+Host: gic-aov-cheasin@i4gic-os (OpenJDK 25.0.5.1)
+Directory: ~/os-gic-e20230971/os-class-activities-e20230971/activity3/task3_java
+
+javac -version
+# -> javac 25.0.5.1
+
+# ---------- compile ----------
+javac ThreadDemo.java RunnableDemo.java PoolDemo.java
+# -> compiles; javac warns "Some input files use or override a deprecated API"
+#    because Thread.getId() is deprecated since Java 19 (use threadId()).
+
+javac -Xlint:deprecation ThreadDemo.java
+# -> ThreadDemo.java: warning: [deprecation] getId() in Thread has been deprecated
+
+# ---------- run ----------
+java ThreadDemo   > result_thread_demo.txt 2>&1
+java RunnableDemo > result_runnable_demo.txt 2>&1
+java PoolDemo     > result_pool_demo.txt 2>&1
+
+# ThreadDemo: three threads interleave; order differs from run to run.
+#   Main thread (getId: 3, threadId: 3)
+#   [Alpha]/[Beta]/[Gamma] Count: 1..5, thread ids 25/26/27
+# RunnableDemo: named threads downloader/processor/uploader, ids 25/26/27
+# PoolDemo: only pool-1-thread-1 and pool-1-thread-2 ever run, in two waves:
+#   Task 1 + Task 2 start -> both complete -> Task 3 + Task 4 start
+#   -> both complete -> Task 5 + Task 6 start -> both complete
+
+# ---------- optional: 21 OS threads for 3 user threads ----------
+java ThreadDemo > /dev/null 2>&1 &
+JPID=$(pgrep -o -f "java ThreadDemo")
+ps -L -o pid,lwp,nlwp,psr,stat,comm -p $JPID
+# -> 21 rows: GC Thread#0, G1 Main Marker, G1 Conc#0, G1 Refine#0, G1 Service,
+#    VM Periodic Task Thread, VM Thread, Reference Handler, Finalizer,
+#    Signal Dispatcher, Service Thread, Monitor Deflation Thread,
+#    C2 CompilerThread, C1 CompilerThread, Notification Thread,
+#    Common-Cleaner, plus Thread-0 / Thread-1 / Thread-2 (ours) and main
+
+# ---------- Task 4 Part B (Windows only) ----------
+# javac ThreadManagerCheck.java && java ThreadManagerCheck
+#   -> prints the JVM's OS thread count so it can be compared with the
+#      Threads column in Task Manager > Details for java.exe
