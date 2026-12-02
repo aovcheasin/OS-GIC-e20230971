@@ -1,0 +1,3 @@
+From mess/c: mv -- '../a/b/lost file.txt' found.txt
+From mess/a/b: cp -n -- '../../c/found.txt' '../../../TechCorp/Support/'
+The copy destination uses three .. components; the source uses two.

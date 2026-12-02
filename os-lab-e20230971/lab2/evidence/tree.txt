@@ -1,0 +1,11 @@
+reports/.hidden.txt
+reports/README.txt
+reports/tax summary.txt
+reports/vendor list.txt
+TechCorp/Audit/archive/first-original.txt
+TechCorp/Audit/tax summary.txt
+TechCorp/Audit/vendor list.txt
+TechCorp/Support/found.txt
+TechCorp/Support/README.txt
+TechCorp/Support/tax summary.txt
+TechCorp/Support/vendor list.txt

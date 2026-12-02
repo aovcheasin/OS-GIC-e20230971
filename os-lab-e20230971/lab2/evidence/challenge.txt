@@ -1,0 +1,3 @@
+From lab2: cp -n -- reports/*.txt TechCorp/Support/
+Quoting the wildcard prevents shell expansion, so cp looks for a literal filename containing * (unless that literal file exists).
+The command does not copy reports/.hidden.txt: shell glob patterns do not match leading dots by default. It was created after the copy as well.

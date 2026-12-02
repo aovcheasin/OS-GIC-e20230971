@@ -1,0 +1,31 @@
+pwd
+/home/gic-aov-cheasin/oslab-work/lab2
+pwd (in incoming)
+/home/gic-aov-cheasin/oslab-work/lab2/incoming
+
+Core 2, step 1 - inside incoming/, relative destination:
+  cd incoming
+  mv -- 'tax summary.txt' ../reports/
+
+Core 2, step 2 - back in the lab folder, absolute source and destination:
+  cd /home/gic-aov-cheasin/oslab-work/lab2
+  mv -- '/home/gic-aov-cheasin/oslab-work/lab2/incoming/vendor list.txt' '/home/gic-aov-cheasin/oslab-work/lab2/reports/'
+
+Core 2, step 3 - copy both reports into the owner department, originals stay in reports/:
+  cp -n -- 'reports/tax summary.txt' 'reports/vendor list.txt' 'TechCorp/Audit/'
+
+Core 2, step 4 - copy the first report into archive/ under a new name:
+  cp -n -- 'reports/tax summary.txt' 'TechCorp/Audit/archive/first-original.txt'
+
+Core 2, step 5 - inside TechCorp/Marketing, read the first report in Audit/:
+  relative: cat '../Audit/tax summary.txt'
+  absolute: cat '/home/gic-aov-cheasin/oslab-work/lab2/TechCorp/Audit/tax summary.txt'
+
+Decision: for step 2 I used absolute paths. The source and the destination sit in
+different branches of the tree, and an absolute path means the same place from any
+folder, so the move cannot land somewhere unintended. A relative path is shorter and
+better when I am already in the lab folder (step 1: incoming/ -> ../reports/), but it
+changes meaning as soon as pwd changes, which is why step 5 needed both versions.
+
+Error: cat: 'reports/tax summary.txt': No such file or directory
+Fix: ../../reports/tax summary.txt
