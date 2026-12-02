@@ -1,0 +1,8 @@
+status,count
+paid,7
+clear,3
+paid,3
+paid-late,99
+paid,7
+clear,6
+cat: data/missing.csv: No such file or directory
