@@ -1,0 +1,9 @@
+
+=== NEW FILE USING THE OLD NAME ===
+18752155 -rw-rw-r-- 2 gic-aov-cheasin gic-aov-cheasin 12 Nov  6 08:05 market-backup.txt
+18752155 -rw-rw-r-- 2 gic-aov-cheasin gic-aov-cheasin 12 Nov  6 08:05 market-hard.txt
+18743358 lrwxrwxrwx 1 gic-aov-cheasin gic-aov-cheasin 10 Nov 24 14:37 market-soft.txt -> market.txt
+18743360 -rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin 12 Nov 24 14:37 market.txt
+market.txt: version 585
+hard: version 568
+soft: version 585

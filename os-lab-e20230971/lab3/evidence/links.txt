@@ -1,0 +1,25 @@
+
+=== BEFORE RENAME ===
+18752155 -rw-rw-r-- 2 gic-aov-cheasin gic-aov-cheasin 12 Nov  6 08:05 market-hard.txt
+18743358 lrwxrwxrwx 1 gic-aov-cheasin gic-aov-cheasin 10 Nov 24 14:37 market-soft.txt -> market.txt
+18752155 -rw-rw-r-- 2 gic-aov-cheasin gic-aov-cheasin 12 Nov  6 08:05 market.txt
+hard: version 568
+soft: version 568
+stored target: market.txt
+
+=== AFTER RENAME, BEFORE REPAIR ===
+18752155 -rw-rw-r-- 2 gic-aov-cheasin gic-aov-cheasin 12 Nov  6 08:05 market-backup.txt
+18752155 -rw-rw-r-- 2 gic-aov-cheasin gic-aov-cheasin 12 Nov  6 08:05 market-hard.txt
+18743358 lrwxrwxrwx 1 gic-aov-cheasin gic-aov-cheasin 10 Nov 24 14:37 market-soft.txt -> market.txt
+hard: version 568
+stored target: market.txt
+soft: cat: market-soft.txt: No such file or directory
+
+=== AFTER REPAIR ===
+18752155 -rw-rw-r-- 2 gic-aov-cheasin gic-aov-cheasin 12 Nov  6 08:05 market-backup.txt
+18752155 -rw-rw-r-- 2 gic-aov-cheasin gic-aov-cheasin 12 Nov  6 08:05 market-hard.txt
+18743358 lrwxrwxrwx 1 gic-aov-cheasin gic-aov-cheasin 17 Nov 24 14:37 market-soft.txt -> market-backup.txt
+stored target: market-backup.txt
+hard: version 568
+soft: version 568
+Decision: The relative target is resolved from the link directory and still works when the whole folder moves together; an absolute target would point to the old location and could break.

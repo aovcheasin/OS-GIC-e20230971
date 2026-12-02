@@ -1,0 +1,8 @@
+Assistant prediction before running: [12] selects market1.txt and market2.txt; [!1]* selects market2.txt.
+Observed [12]:
+<notes/market1.txt>
+<notes/market2.txt>
+Observed [!1]*:
+<notes/market2.txt>
+<notes/market.log>
+The assistant overlooked market.log: the character after market is a dot, which matches [!1], and * matches the rest.

@@ -1,0 +1,12 @@
+Initially:
+19529766 -rw-rw-r-- 3 gic-aov-cheasin gic-aov-cheasin 8 Nov 24 14:37 one.txt
+19529766 -rw-rw-r-- 3 gic-aov-cheasin gic-aov-cheasin 8 Nov 24 14:37 three.txt
+19529766 -rw-rw-r-- 3 gic-aov-cheasin gic-aov-cheasin 8 Nov 24 14:37 two.txt
+After removing one.txt:
+19529766 -rw-rw-r-- 2 gic-aov-cheasin gic-aov-cheasin 8 Nov 24 14:37 three.txt
+19529766 -rw-rw-r-- 2 gic-aov-cheasin gic-aov-cheasin 8 Nov 24 14:37 two.txt
+keep me
+After removing two.txt:
+19529766 -rw-rw-r-- 1 gic-aov-cheasin gic-aov-cheasin 8 Nov 24 14:37 three.txt
+keep me
+After removing the last name, the link count is zero; storage is reclaimed when no process still has the file open (and no other references retain it).
